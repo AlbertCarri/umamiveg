@@ -70,18 +70,14 @@ export default function Home() {
         </div>
       </div>
       {/* Sección para móvil y tablets*/}
-      <div className="md:hidden relative min-h-screen">
-        <img
-          src="/BackGroundMain-mini.webp"
-          className="max-w-full opacity-50"
-          loading="lazy"
-        />
-        <div className="absolute text-gray-100 top-2 w-full text-center">
-          <p className="text-4xl text-gray-100">UmamiVeg</p>
+
+      <div className="bg-[url('/BackGroundMain-mini.webp')] bg-contain max-w-full">
+        <div className="flex flex-col w-full justify-center items-center text-white top-2 text-center">
+          <p className="mt-4 text-4xl text-gray-100">UmamiVeg</p>
           <p className="text-md text-gray-100">Comida a base de plantas</p>
-          <div className="text-left ml-2">
-            <p className="text-md text-gray-100 mt-4">Quienes somos?:</p>
-            <p className="text-xs text-gray-100">
+          <div className="w-11/12 p-4 my-4 text-left ml-2 bg-slate-900/80 rounded-2xl ">
+            <p className="text-xl text-gray-100">Quienes somos?:</p>
+            <p className="text-md text-gray-100">
               Somos un emprendimiento familiar con una dark-kitchen o cocina
               fantasma.
               <br />
@@ -91,17 +87,17 @@ export default function Home() {
               en tu propia cocina.
             </p>
             <p className="text-xl text-gray-100 mt-4">Comodidad:</p>
-            <p className="text-xs text-gray-100">
+            <p className="text-md text-gray-100">
               ¿Estás ocupado y no tienes tiempo para cocinar? No te preocupes.
               Con nuestra comida lista para comer y nuestros productos
               congelados, puedes disfrutar de una comida nutritiva y deliciosa
               en cuestión de minutos, sin sacrificar tu salud ni el sabor.
             </p>
-            <p className="text-xl text-gray-100 mt-4">
+            <p className="text-xl text-red-300 font-extrabold mt-4">
               Tenés un evento familiar?
             </p>
 
-            <p className="text-left text-xs text-gray-100 mt-2 mb-4">
+            <p className="text-left text-md text-gray-100 mt-2 mb-4">
               No dejes a tus invitados veganos o vegetarianos sin comer, eso es
               muy feo😩. Avisanos con tiempo y te enviamos nuestra propuesta,
               vas a quedar muy bien😉.
@@ -114,7 +110,9 @@ export default function Home() {
               escribinos a nuestro whatsapp en "Contacto".
             </p>
           </div>
-
+          {/* 
+// Boton para hacer pedidos de comida por whatsapp 
+// Por ahora desactivado
           <a href="menu" target="blank" rel="noreferrer">
             Pedi por WhatsApp
             <img
@@ -124,6 +122,7 @@ export default function Home() {
               alt="umamiveg"
             />
           </a>
+          */}
         </div>
       </div>
     </>

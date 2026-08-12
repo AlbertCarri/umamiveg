@@ -10,13 +10,13 @@ export default async function Menu() {
   return (
     <>
       <div
-        className="relative bg-cover md:bg-top bg-center md:h-[2000px] h-svh overflow-scroll scrollbar-hide text-center"
+        className="bg-cover md:bg-top bg-center md:h-[2000px] h-svh overflow-scroll scrollbar-hide text-center"
         style={{ backgroundImage: "url('/menu2500x2500.webp')" }}
       >
-        <div className="w-full mt-16">
+        <div className="w-full mt-8 mb-8">
           {/*<WhatsappOrPedidosya menu={menu} /> // Menú desabilitado por el momento*/}
           <div className="md:w-2/3 w-11/12 mx-auto bg-gray-900/80 md:bg-transparent p-4 rounded-xl">
-            <p className="text-left lg:text-2xl text-xl text-gray-100 ">
+            <p className="text-left lg:text-2xl text-md text-gray-100 ">
               Hoy no cocinamos todo… pero te damos lo mejor 😉.
               <br />
               La situación está rara y decidimos ser inteligentes: vos cocinás
@@ -27,10 +27,10 @@ export default async function Menu() {
               consigue en ningún lado) para que armes tus propios sándwiches en
               casa. Cocinar un poco también es parte del disfrute 😅.
             </p>
-            <h2 className="text-2xl md:text-4xl mt-6">
-              Tenés un cumpleaños o una fiesta familiar?
+            <h2 className="text-2xl md:text-4xl mt-6 font-bold text-pink-300">
+              CATERING Y MESA DULCE
             </h2>
-            <p className="text-left lg:text-2xl text-xl text-gray-100 mt-2">
+            <p className="text-left lg:text-2xl text-md text-gray-100 mt-2">
               No dejes a tus invitados veganos o vegetarianos sin comer, eso es
               muy feo😩. Avisanos con tiempo y te enviamos nuestra propuesta,
               vas a quedar muy bien😉.
