@@ -1,9 +1,15 @@
 "use client";
 
 import { useCart } from "@/app/context/cartContext";
+import { useState } from "react";
 
 export default function ShowCart({ setShowCartContent }) {
   const { items, updateQuantity, clearCart } = useCart();
+  const [toast, setToast] = useState(false);
+
+  const totalOrder = () => {
+    return items.reduce((acc, i) => acc + i.amount * i.price, 0);
+  };
 
   const whatsappOrder = () => {
     let text = "";
@@ -20,11 +26,17 @@ export default function ShowCart({ setShowCartContent }) {
           "%0A");
       total = total + word.price * word.amount;
     });
+
     text = text + ("*TOTAL*: $" + total);
-    window.open(
-      `https://api.whatsapp.com/send?phone=543489693598&text=${text}`
-    );
-    clearCart();
+    if (total < 25000) {
+      setToast(true);
+      setTimeout(() => setToast(false), 2000);
+    } else {
+      window.open(
+        `https://api.whatsapp.com/send?phone=543489693598&text=${text}`,
+      );
+      clearCart();
+    }
   };
 
   const cancelCart = () => {
@@ -32,6 +44,11 @@ export default function ShowCart({ setShowCartContent }) {
   };
   return (
     <div className="fixed flex flex-col bg-gray-50 text-slate-900 md:text-base text-base text-nowrap md:w-1/2 w-11/12 rounded-xl md:p-4 p-2">
+      {toast && (
+        <p className="fixed right-1/2 translate-x-1/2 bg-red-800 text-2xl w-11/12 md:w-1/3 h-24 p-8 text-white rounded-xl animate-pulse">
+          Compra mínima $25000
+        </p>
+      )}
       <table className="border-collapse border border-slate-500 w-full">
         <thead>
           <tr>
@@ -64,6 +81,11 @@ export default function ShowCart({ setShowCartContent }) {
               </td>
             </tr>
           ))}
+          <tr>
+            <td className="border border-slate-700 text-wrap">TOTAL</td>
+            <td></td>
+            <td className="border border-slate-700 text-wrap">${totalOrder()}</td>
+          </tr>
         </tbody>
       </table>
       <div>
