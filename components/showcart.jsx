@@ -28,7 +28,7 @@ export default function ShowCart({ setShowCartContent }) {
     });
 
     text = text + ("*TOTAL*: $" + total);
-    if (total < 25000) {
+    if (total === 0) {
       setToast(true);
       setTimeout(() => setToast(false), 2000);
     } else {
@@ -46,7 +46,7 @@ export default function ShowCart({ setShowCartContent }) {
     <div className="fixed flex flex-col bg-gray-50 text-slate-900 md:text-base text-base text-nowrap md:w-1/2 w-11/12 rounded-xl md:p-4 p-2">
       {toast && (
         <p className="fixed right-1/2 translate-x-1/2 bg-red-800 text-2xl w-11/12 md:w-1/3 h-24 p-8 text-white rounded-xl animate-pulse">
-          Compra mínima $25000
+          El carrito está vacío
         </p>
       )}
       <table className="border-collapse border border-slate-500 w-full">
